@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>2027 겨울 제주 여행 가이드</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Noto Serif KR -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        .font-serif-kr {
+            font-family: 'Noto Serif KR', serif;
+        }
+        /* Mobile App Container (iOS & Android Compatible) */
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100dvh;
+            background-color: #ffffff;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .tab-content {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bottom-nav {
+            padding-bottom: calc(0.5rem + var(--safe-bottom));
+        }
+        .main-scroll-area {
+            padding-bottom: calc(5.5rem + var(--safe-bottom));
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <div class="app-shell" id="app">
+        <!-- Top Header -->
+        <header id="app-header" class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-100 px-4 py-3 flex items-center justify-between transition-all">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white font-bold text-sm shadow-sm">🍊</span>
+                <div>
+                    <h1 class="text-sm font-bold text-slate-800 leading-tight">2027 겨울, 제주</h1>
+                    <p class="text-[11px] text-slate-400 font-medium">01.09 (토) - 01.12 (화) · 3박 4일</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button onclick="openConfigModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium transition active:scale-95" title="화면 모드 및 데이터 관리">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-amber-600"></i>
+                    <span>화면설정</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Viewport -->
+        <main id="main-container" class="flex-1 main-scroll-area overflow-y-auto no-scrollbar">
+            <!-- Dynamic Content Rendered Here -->
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white/95 backdrop-blur-lg border-t border-slate-200/80 z-40 px-2 pt-2 flex justify-around items-center shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+            <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center w-16 py-1 rounded-xl text-slate-400 transition">
+                <i data-lucide="compass" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-semibold">홈</span>
+            </button>
+            <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn flex flex-col items-center justify-center w-16 py-1 rounded-xl text-slate-400 transition">
+                <i data-lucide="calendar-days" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-semibold">일정</span>
+            </button>
+            <button onclick="switchTab('weather')" data-tab="weather" class="nav-btn flex flex-col items-center justify-center w-16 py-1 rounded-xl text-slate-400 transition">
+                <i data-lucide="cloud-snow" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-semibold">날씨</span>
+            </button>
+            <button onclick="switchTab('places')" data-tab="places" class="nav-btn flex flex-col items-center justify-center w-16 py-1 rounded-xl text-slate-400 transition">
+                <i data-lucide="utensils" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-semibold">맛집·스팟</span>
+            </button>
+            <button onclick="switchTab('info')" data-tab="info" class="nav-btn flex flex-col items-center justify-center w-16 py-1 rounded-xl text-slate-400 transition">
+                <i data-lucide="briefcase" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-semibold">예약·짐</span>
+            </button>
+        </nav>
+
+        <!-- Toast Notification (No alert()) -->
+        <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+            <div class="bg-slate-900/90 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 backdrop-blur-md">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                <span id="toast-msg">저장되었습니다.</span>
+            </div>
+        </div>
+
+        <!-- Modal: Schedule Edit / Add -->
+        <div id="schedule-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-lg font-bold text-slate-800">일정 수정</h3>
+                    <button onclick="closeScheduleModal()" class="p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form id="schedule-form" onsubmit="saveScheduleItem(event)" class="space-y-4">
+                    <input type="hidden" id="edit-id">
+                    <input type="hidden" id="edit-day">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">시간</label>
+                            <input type="text" id="edit-time" placeholder="예: 14:30" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">구분 / 공간</label>
+                            <select id="edit-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-amber-500 bg-white">
+                                <option value="outdoor">야외 (맑음 추천)</option>
+                                <option value="indoor">실내 (눈/비 안심)</option>
+                                <option value="food">식사 / 카페 / 술</option>
+                                <option value="move">이동 / 숙소 / 항공</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">기본 일정 제목 (맑음/보통)</label>
+                        <input type="text" id="edit-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">상세 메모 / 위치</label>
+                        <textarea id="edit-desc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-amber-500"></textarea>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-100 space-y-2">
+                        <div class="flex items-center gap-1.5 text-sky-700 text-xs font-bold">
+                            <i data-lucide="snowflake" class="w-3.5 h-3.5"></i>
+                            <span>눈·비 기상 악화 시 대체 일정 (선택)</span>
+                        </div>
+                        <input type="text" id="edit-alt-title" placeholder="기상 악화 시 변경될 일정 제목" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-sm focus:outline-none focus:border-sky-500">
+                        <input type="text" id="edit-alt-desc" placeholder="대체 일정 메모 (실내 코스 등)" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button type="button" id="btn-delete-schedule" onclick="deleteScheduleItem()" class="px-4 py-3 rounded-xl bg-rose-50 text-rose-600 font-semibold text-sm hover:bg-rose-100 transition">삭제</button>
+                        <button type="submit" class="flex-1 py-3 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition shadow-md">일정 저장하기</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal: Place Add -->
+        <div id="place-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">새 장소 추가</h3>
+                    <button onclick="closePlaceModal()" class="p-2 rounded-full bg-slate-100 text-slate-500">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form onsubmit="savePlaceItem(event)" class="space-y-3.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">카테고리</label>
+                            <select id="place-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="food">맛집 (흑돼지/향토)</option>
+                                <option value="cafe">감성 카페</option>
+                                <option value="pub">분위기 술집</option>
+                                <option value="spot">관광지 / 실내스팟</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">권역</label>
+                            <input type="text" id="place-area" placeholder="예: 서귀포 / 애월" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">장소명</label>
+                        <input type="text" id="place-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">추천 메뉴 / 특징</label>
+                        <input type="text" id="place-tag" placeholder="예: 숙성 흑돼지, 웨이팅 필수" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">한줄 코멘트</label>
+                        <textarea id="place-note" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 text-white font-bold text-sm hover:bg-amber-600 transition shadow-md">리스트에 추가</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal: View & Image Hardcode Settings -->
+        <div id="config-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+            <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="sliders-horizontal" class="w-5 h-5 text-amber-600"></i>
+                        <h3 class="text-lg font-bold text-slate-800">메인 화면 & 이미지 설정</h3>
+                    </div>
+                    <button onclick="closeConfigModal()" class="p-2 rounded-full bg-slate-100 text-slate-500">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Main View Mode Toggle -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <h4 class="text-sm font-bold text-slate-800">1. 메인 페이지 화면 모드</h4>
+                        <p class="text-xs text-slate-500 mb-3">코드 상단 <code>HOME_VIEW_MODE</code> 변수로 기본값을 고정할 수 있습니다.</p>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="changeHomeMode('mood')" id="btn-mode-mood" class="p-3 rounded-xl border text-left transition">
+                                <div class="text-xs font-bold mb-0.5">감성 화보 모드</div>
+                                <div class="text-[11px] opacity-75">제주 사진과 에세이</div>
+                            </button>
+                            <button onclick="changeHomeMode('dashboard')" id="btn-mode-dashboard" class="p-3 rounded-xl border text-left transition">
+                                <div class="text-xs font-bold mb-0.5">여행 대시보드 모드</div>
+                                <div class="text-[11px] opacity-75">일정·날씨·예약 브리핑</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Image Visibility Toggle -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800">2. 감성 메인 배경 이미지 표시</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">코드 상단 <code>SHOW_HERO_IMAGE</code>로 제어 가능</p>
+                            </div>
+                            <button onclick="toggleHeroImageVisibility()" id="btn-toggle-img" class="px-3.5 py-2 rounded-xl text-xs font-bold transition">
+                                표시 중
+                            </button>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-200/70 flex items-center justify-between">
+                            <span class="text-xs text-slate-600">다른 제주 실사 이미지로 즉시 변경</span>
+                            <button onclick="cycleRandomJejuImage()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold flex items-center gap-1 active:scale-95 transition">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                <span>사진 새로고침</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Reset Edited Data -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-700">수정된 일정/장소 초기화</h4>
+                            <p class="text-[11px] text-slate-400">초기 추천 데이터로 되돌립니다.</p>
+                        </div>
+                        <button onclick="resetAllData()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">
+                            초기화
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * [사용자 하드코딩 설정 영역] - 이 부분의 값을 직접 수정하여 기본 동작을 제어하세요!
+         * ============================================================================
+         */
+        const HARDCODED_SETTINGS = {
+            // 1. 메인 페이지 초기 화면 설정:
+            //    'mood'      -> 감성적인 제주 풍경 사진과 문구가 나오는 화보형 메인 페이지
+            //    'dashboard' -> 일정 개수, 항공/렌트카 요약이 바로 보이는 대시보드형 메인 페이지
+            HOME_VIEW_MODE: 'mood',
+
+            // 2. 감성 메인 페이지에서 배경 이미지를 보여줄지 여부:
+            //    true  -> 실사 이미지 표시 (로컬 경로 우선, 없으면 아래 제주 오픈 실사 URL 중 랜덤 표시)
+            //    false -> 이미지 없이 깊이감 있는 겨울 밤/감귤빛 타이포그래피 그라데이션만 표시
+            SHOW_HERO_IMAGE: true,
+
+            // 3. 로컬 폴더 경로 이미지 설정 (같은 폴더에 images/jeju_1.jpg 등을 넣으면 자동 로드):
+            //    이 경로에 파일을 넣어두면 우선 사용하고, 파일이 없을 경우 아래 JEJU_REAL_PHOTO_URLS로 자동 폴백됩니다.
+            LOCAL_IMAGE_PATHS: [
+                './images/jeju_winter_1.jpg',
+                './images/jeju_winter_2.jpg',
+                './images/jeju_winter_3.jpg'
+            ],
+
+            // 4. 접속할 때마다 매번 다른 모습으로 랜덤 표시되는 제주도 실제 풍경 사진 URL 목록 (Unsplash 실사):
+            JEJU_REAL_PHOTO_URLS: [
+                // 제주 돌담과 감귤/겨울 풍경
+                'https://images.unsplash.com/photo-1579169825453-8d4b4653cc2c?auto=format&fit=crop&w=1080&q=85',
+                // 제주 성산일출봉과 푸른 겨울 바다
+                'https://images.unsplash.com/photo-1596401057633-54a8fe8ef647?auto=format&fit=crop&w=1080&q=85',
+                // 제주 현무암 해안과 파도
+                'https://images.unsplash.com/photo-1616423640778-28d1b53229bd?auto=format&fit=crop&w=1080&q=85',
+                // 제주 한라산 설경과 오름 능선
+                'https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1080&q=85',
+                // 제주 해안도로와 노을빛 바다
+                'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1080&q=85'
+            ],
+
+            // 5. 감성 메인 페이지 문구 설정:
+            MOOD_TITLE: '겨울의 끝자락, 다정한 제주의 온도',
+            MOOD_SUBTITLE: '차가운 바닷바람 뒤에 숨은 귤빛 온기와 지브리의 동화 속으로 떠나는 3박 4일의 기록'
+        };
+
+        /**
+         * ============================================================================
+         * 초기 여행 데이터 (일정, 추천 맛집/카페/술집, 과거 3개년 날씨, 준비물)
+         * ============================================================================
+         */
+        const DEFAULT_SCHEDULES = [
+            // Day 1: 1월 9일 (토)
+            { id: 101, day: 1, time: '13:05', title: '김포공항 출발 (대한항공 KE1107)', description: '14:20 제주국제공항 도착 예정', type: 'move', altTitle: '', altDescription: '' },
+            { id: 102, day: 1, time: '14:50', title: '무지개 렌트카 인수', description: '제주공항 1층 5번 게이트 렌트카 하우스 8구역 1번 (예약번호: 261130-000447)', type: 'move', altTitle: '', altDescription: '' },
+            { id: 103, day: 1, time: '15:40', title: '노형수퍼마켓 (미디어아트)', description: '제주시 노형로 89 · 흑백 공간에서 펼쳐지는 압도적 빛의 전시', type: 'indoor', altTitle: '노형수퍼마켓 (눈·비 100% 안심 실내)', altDescription: '눈 오는 날 오히려 더 분위기 있는 초대형 실내 미디어아트 전시' },
+            { id: 104, day: 1, time: '17:00', title: '스튜디오 지브리전 인 제주', description: '제주 전시관 · 동심으로 돌아가는 따뜻한 실내 관람', type: 'indoor', altTitle: '스튜디오 지브리전 인 제주 (실내 관람)', altDescription: '따뜻한 실내에서 여유롭게 지브리 원화와 포토존 감상' },
+            { id: 105, day: 1, time: '19:00', title: '저녁: 제주 숙성 흑돼지 만찬', description: '연동 또는 서귀포 숙소 이동 방면 흑돼지 맛집에서 멜젓에 한잔', type: 'food', altTitle: '', altDescription: '' },
+            { id: 106, day: 1, time: '21:00', title: '벨룸 리조트 체크인 (1일차)', description: '짐 풀고 편안한 첫날 밤 휴식', type: 'move', altTitle: '', altDescription: '' },
+
+            // Day 2: 1월 10일 (일)
+            { id: 201, day: 2, time: '10:00', title: '용머리 해안 산책', description: '서귀포시 안덕면 사계리 · 기상 및 물때 확인 필수! 웅장한 사암 절벽 트레킹', type: 'outdoor', altTitle: '본태박물관 / 박물관은 살아있다 (기상악화 대체)', altDescription: '눈·강풍으로 용머리해안 통제 시, 안덕면 대표 실내 미술관 코스로 자동 전환' },
+            { id: 202, day: 2, time: '12:30', title: '산방산·안덕 해물라면 & 보말칼국수', description: '추운 겨울 바닷바람 녹여주는 뜨끈한 국물 점심', type: 'food', altTitle: '', altDescription: '' },
+            { id: 203, day: 2, time: '14:30', title: '동백포레스트 & 사계 해안 드라이브', description: '겨울 제주의 꽃, 붉은 동백꽃 군락지에서 인생샷 남기기', type: 'outdoor', altTitle: '카멜리아힐 실내 온실 & 티하우스', altDescription: '눈 내리는 날 유리온실 속 동백꽃 감상 후 따뜻한 귤차 티타임' },
+            { id: 204, day: 2, time: '17:30', title: '벨룸 리조트 복귀 및 저녁 준비', description: '차량 주차 후 택시 이동 준비 (음주 대비)', type: 'move', altTitle: '', altDescription: '' },
+            { id: 205, day: 2, time: '19:00', title: '저녁: 서귀포 분위기 좋은 술집 탐방', description: '이중섭거리·올레시장 인근 감성 이자카야 또는 로컬 펍에서 딱새우회 & 전통주', type: 'food', altTitle: '', altDescription: '' },
+
+            // Day 3: 1월 11일 (월)
+            { id: 301, day: 3, time: '10:30', title: '벨룸 리조트 체크아웃', description: '짐 정리 후 3일차 숙소(오롯7) 방면으로 여유롭게 출발', type: 'move', altTitle: '', altDescription: '' },
+            { id: 302, day: 3, time: '11:30', title: '평일 오픈런! 웨이팅 맛집 도전', description: '월요일 낮 찬스! 주말엔 줄 길게 서는 갈치조림/고기국수/돈카츠 정복', type: 'food', altTitle: '', altDescription: '' },
+            { id: 303, day: 3, time: '14:00', title: '오션뷰 감성 카페 투어', description: '통창 너머 겨울 바다와 윤슬이 보이는 인스타 핫플 카페', type: 'food', altTitle: '통창 오션뷰 대형 베이커리 카페 (실내 힐링)', altDescription: '눈보라 치는 겨울 바다를 따뜻한 실내 통창 너머로 감상하는 바다멍' },
+            { id: 304, day: 3, time: '16:30', title: '오롯7 체크인 & 자유 휴식', description: '프라이빗 숙소 체크인. 먼저 씻을 사람은 씻고 자유롭게 휴식', type: 'move', altTitle: '', altDescription: '' },
+            { id: 305, day: 3, time: '18:30', title: '저녁 포장 픽업 (회 / 흑돼지강정 / 버거)', description: '숙소 들어오기 전 저녁 먹을거리 및 주류 포장해오기', type: 'food', altTitle: '', altDescription: '' },
+            { id: 306, day: 3, time: '20:00', title: '오롯7 홈파티 & 완전 휴식', description: '외출 끝! 8시부터 따뜻한 숙소에서 포장 음식 먹으며 편안히 쉬기', type: 'indoor', altTitle: '', altDescription: '' },
+
+            // Day 4: 1월 12일 (화)
+            { id: 401, day: 4, time: '09:00', title: '기상 및 캐리어 짐 싸기', description: '놓고 가는 물건 없는지 꼼꼼히 체크 (충전기, 파우치 등)', type: 'move', altTitle: '', altDescription: '' },
+            { id: 402, day: 4, time: '09:30', title: '숙소 조식 식사', description: '오롯7에서 여유롭게 마지막 아침 식사 및 커피 한 잔', type: 'food', altTitle: '', altDescription: '' },
+            { id: 403, day: 4, time: '10:20', title: '오롯7 체크아웃 및 공항 방면 출발', description: '겨울 도로 결빙 주의하며 안전 운전으로 무지개 렌트카 이동', type: 'move', altTitle: '10:05 조기 출발 (눈길 서행 대비)', altDescription: '눈길·결빙 시 15분 일찍 출발하여 여유롭게 렌트카 반납' },
+            { id: 404, day: 4, time: '11:00', title: '무지개 렌트카 반납 & 공항 셔틀', description: '주유 확인 후 차량 반납 완료 (11:00 마감 준수) → 공항 이동', type: 'move', altTitle: '', altDescription: '' },
+            { id: 405, day: 4, time: '12:50', title: '제주공항 출발 (대한항공 KE1202)', description: '14:05 김포공항 도착. 즐거운 제주 여행 마무리!', type: 'move', altTitle: '', altDescription: '' }
+        ];
+
+        const DEFAULT_PLACES = [
+            // 관광지
+            { id: 1, category: 'spot', name: '용머리 해안', area: '서귀포 안덕', tag: '자연경관·트레킹', note: '방문 당일 오전 산방산 관리사무소 통제 여부 전화 확인 필수!' },
+            { id: 2, category: 'spot', name: '노형수퍼마켓', area: '제주시 노형', tag: '실내·미디어아트', note: '공항에서 15분 거리. 눈·비 와도 완벽한 실내 포토존' },
+            { id: 3, category: 'spot', name: '스튜디오 지브리전 인 제주', area: '제주시', tag: '실내·전시', note: '토요일 오후 첫 코스로 제격인 감성 전시회' },
+            { id: 4, category: 'spot', name: '본태박물관', area: '서귀포 안덕', tag: '실내·건축미술', note: '안도 타다오 건축물. 용머리해안 기상 통제 시 최고의 플랜B' },
+
+            // 맛집 (흑돼지 & 월요일 웨이팅 추천)
+            { id: 5, category: 'food', name: '숙성도 (중문점/노형본관)', area: '서귀포/제주시', tag: '흑돼지·웨이팅', note: '토요일 저녁 또는 월요일 점심 추천. 뼈등심·교차숙성 흑돼지 끝판왕' },
+            { id: 6, category: 'food', name: '칠돈가 서귀포점', area: '서귀포시', tag: '흑돼지·연탄구이', note: '두툼한 근고기와 진한 멜젓의 정석. 벨룸 리조트와 동선 우수' },
+            { id: 7, category: 'food', name: '연돈 (예약 도전)', area: '서귀포 중문', tag: '돈카츠·월요일찬스', note: '월요일 오전에 테이블링/예약 도전해볼 만한 제주 대표 성지' },
+            { id: 8, category: 'food', name: '춘심이네 본점', area: '서귀포 안덕', tag: '통갈치구이', note: '용머리해안 인근. 뼈 발라주는 통갈치구이로 호불호 없는 한 끼' },
+            { id: 9, category: 'food', name: '자매국수 / 올래국수', area: '제주시', tag: '고기국수·해장', note: '진한 사골 육수의 고기국수. 월요일 점심 웨이팅 도전 추천' },
+
+            // 카페 (월요일 감성 카페 추천)
+            { id: 10, category: 'cafe', name: '원앤온리 (ONE AND ONLY)', area: '서귀포 안덕', tag: '산방산·오션뷰', note: '산방산과 황우치해변이 한눈에 들어오는 압도적 뷰 맛집 카페' },
+            { id: 11, category: 'cafe', name: '카페 레이어드 제주', area: '구좌/서귀포', tag: '스콘·유럽감성', note: '비주얼 폭발하는 스콘과 케이크. 월요일 오후 여유로운 티타임' },
+            { id: 12, category: 'cafe', name: '테라로사 서귀포점', area: '서귀포 쇠소깍', tag: '감귤밭·핸드드립', note: '감귤 과수원 뷰와 붉은 벽돌 건축물이 겨울 햇살과 잘 어울리는 곳' },
+            { id: 13, category: 'cafe', name: '노티드 / 애월 더 선셋', area: '애월/제주시', tag: '디저트·포장', note: '월요일 저녁 숙소(오롯7) 들어가기 전 디저트 포장용으로도 굿' },
+
+            // 술집 (일요일 서귀포 저녁 추천)
+            { id: 14, category: 'pub', name: '모살물 (서귀포점)', area: '서귀포시', tag: '딱새우회·객주리조림', note: '일요일 저녁 서귀포 로컬 감성 술집 1순위. 신선한 해산물과 한라산 소주' },
+            { id: 15, category: 'pub', name: '서귀포올레시장 야시장 & 포장', area: '서귀포 시내', tag: '흑돼지강정·회포장', note: '마농치킨, 딱새우회, 오메기떡 등 다양한 안주를 한 번에 즐기기 좋음' },
+            { id: 16, category: 'pub', name: '심야식당 하영 / 이자카야 산', area: '서귀포 이중섭거리', tag: '분위기·하이볼', note: '조용하고 아늑한 조명 아래 꼬치구이와 사케/하이볼 한잔하기 좋은 곳' },
+            { id: 17, category: 'pub', name: '제주약수터 (올레시장점)', area: '서귀포시', tag: '수제맥주·탭하우스', note: '제주 감귤·한라봉 에일 등 다양한 로컬 수제맥주를 가볍게 즐기는 펍' }
+        ];
+
+        const WEATHER_HISTORY_3Y = [
+            {
+                year: 2026,
+                days: [
+                    { dateStr: '01.09', cond: '구름많음', icon: 'cloud', min: 3.2, max: 8.5, note: '북서풍 약간 강함, 체감온도 쌀쌀' },
+                    { dateStr: '01.10', cond: '맑음', icon: 'sun', min: 2.8, max: 9.8, note: '화창한 겨울 날씨, 야외 활동 최적' },
+                    { dateStr: '01.11', cond: '맑음 뒤 흐림', icon: 'cloud-sun', min: 4.1, max: 10.4, note: '포근한 낮 기온, 밤부터 구름 유입' },
+                    { dateStr: '01.12', cond: '비/눈 조금', icon: 'cloud-snow', min: 1.9, max: 6.2, note: '오전 한때 산간 눈발 및 해안 비' }
+                ]
+            },
+            {
+                year: 2025,
+                days: [
+                    { dateStr: '01.09', cond: '눈/진눈깨비', icon: 'snowflake', min: -0.4, max: 4.1, note: '한라산 대설특보, 중산간 도로 결빙' },
+                    { dateStr: '01.10', cond: '구름많음', icon: 'cloud', min: 0.8, max: 5.9, note: '눈 그친 뒤 맑아짐, 설경 절정' },
+                    { dateStr: '01.11', cond: '맑음', icon: 'sun', min: 2.1, max: 8.7, note: '바람 잦아들고 쾌청한 겨울 하늘' },
+                    { dateStr: '01.12', cond: '맑음', icon: 'sun', min: 3.5, max: 11.2, note: '봄처럼 포근한 낮 기온' }
+                ]
+            },
+            {
+                year: 2024,
+                days: [
+                    { dateStr: '01.09', cond: '맑음', icon: 'sun', min: 4.0, max: 10.5, note: '여행하기 완벽했던 맑은 주말' },
+                    { dateStr: '01.10', cond: '흐리고 비', icon: 'cloud-rain', min: 5.2, max: 9.1, note: '오후부터 겨울비 10mm 내외' },
+                    { dateStr: '01.11', cond: '구름많음', icon: 'cloud', min: 3.1, max: 7.8, note: '비 그친 후 상쾌한 공기' },
+                    { dateStr: '01.12', cond: '맑음', icon: 'sun', min: 2.9, max: 9.4, note: '공항 이동 및 항공편 정상 운항' }
+                ]
+            }
+        ];
+
+        const DEFAULT_PACKING = [
+            { id: 1, category: '필수 서류/예약', item: '신분증 (공항 탑승수속 필수)', checked: true },
+            { id: 2, category: '필수 서류/예약', item: '운전면허증 (무지개 렌트카 인수 필수)', checked: true },
+            { id: 3, category: '의류/방한', item: '바람막이 패딩 또는 두꺼운 코트 (제주 칼바람 대비)', checked: false },
+            { id: 4, category: '의류/방한', item: '목도리, 장갑, 니트/경량패딩 레이어드', checked: false },
+            { id: 5, category: '의류/방한', item: '미끄럼 방지 편한 운동화 (용머리해안/눈길 대비)', checked: false },
+            { id: 6, category: '전자기기', item: '보조배터리 & 충전 케이블 (추우면 배터리 빨리 닳음)', checked: false },
+            { id: 7, category: '기타/상비약', item: '핫팩, 립밤, 핸드크림, 멀미약/소화제', checked: false }
+        ];
+
+        /**
+         * ============================================================================
+         * 앱 상태 관리 (Pure JS + LocalStorage 자동 백업)
+         * ============================================================================
+         */
+        const STORAGE_KEY = 'jeju_2027_pure_html_v1';
+
+        let state = {
+            homeMode: HARDCODED_SETTINGS.HOME_VIEW_MODE,
+            showHeroImage: HARDCODED_SETTINGS.SHOW_HERO_IMAGE,
+            currentImageIndex: 0,
+            useLocalImageAttempt: true,
+            schedules: [],
+            places: [],
+            packing: []
+        };
+
+        let currentTab = 'home';
+        let selectedDay = 1;
+        let weatherScenario = 'normal'; // 'normal' | 'snow' | 'rain'
+        let placeFilter = 'all';
+
+        function initApp() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.schedules = parsed.schedules || JSON.parse(JSON.stringify(DEFAULT_SCHEDULES));
+                    state.places = parsed.places || JSON.parse(JSON.stringify(DEFAULT_PLACES));
+                    state.packing = parsed.packing || JSON.parse(JSON.stringify(DEFAULT_PACKING));
+                } catch (e) {
+                    loadDefaults();
+                }
+            } else {
+                loadDefaults();
+            }
+
+            // 접속할 때마다 매번 다른 제주 실사 이미지가 보이도록 랜덤 인덱스 선택
+            const totalUrls = HARDCODED_SETTINGS.JEJU_REAL_PHOTO_URLS.length;
+            state.currentImageIndex = Math.floor(Math.random() * totalUrls);
+
+            updateConfigModalUI();
+            switchTab('home');
+        }
+
+        function loadDefaults() {
+            state.schedules = JSON.parse(JSON.stringify(DEFAULT_SCHEDULES));
+            state.places = JSON.parse(JSON.stringify(DEFAULT_PLACES));
+            state.packing = JSON.parse(JSON.stringify(DEFAULT_PACKING));
+            saveState();
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                schedules: state.schedules,
+                places: state.places,
+                packing: state.packing
+            }));
+        }
+
+        function resetAllData() {
+            localStorage.removeItem(STORAGE_KEY);
+            loadDefaults();
+            closeConfigModal();
+            switchTab(currentTab);
+            showToast('초기 추천 일정과 리스트로 복원되었습니다.');
+        }
+
+        /**
+         * ============================================================================
+         * 탭 전환 및 화면 렌더링
+         * ============================================================================
+         */
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isTarget = btn.dataset.tab === tabName;
+                if (isTarget) {
+                    btn.classList.remove('text-slate-400');
+                    btn.classList.add('text-amber-600', 'bg-amber-50/70');
+                } else {
+                    btn.classList.add('text-slate-400');
+                    btn.classList.remove('text-amber-600', 'bg-amber-50/70');
+                }
+            });
+
+            const container = document.getElementById('main-container');
+            container.scrollTop = 0;
+
+            if (tabName === 'home') {
+                if (state.homeMode === 'mood') {
+                    renderHomeMood(container);
+                } else {
+                    renderHomeDashboard(container);
+                }
+            } else if (tabName === 'schedule') {
+                renderScheduleTab(container);
+            } else if (tabName === 'weather') {
+                renderWeatherTab(container);
+            } else if (tabName === 'places') {
+                renderPlacesTab(container);
+            } else if (tabName === 'info') {
+                renderInfoTab(container);
+            }
+
+            lucide.createIcons();
+        }
+
+        // 로컬 경로 이미지 로드 실패 시 오픈 실사 이미지 URL로 자동 폴백 처리
+        function handleHeroImageError(imgEl) {
+            const fallbackUrl = HARDCODED_SETTINGS.JEJU_REAL_PHOTO_URLS[state.currentImageIndex];
+            if (imgEl.src !== fallbackUrl) {
+                imgEl.src = fallbackUrl;
+            } else {
+                imgEl.src = 'https://placehold.co/800x1200/1e293b/f8fafc?text=Jeju+Winter+2027';
+            }
+        }
+
+        // ----------------------------------------------------------------------------
+        // TAB 1-A: HOME (감성 화보 모드 - 이미지 표시 여부 및 랜덤/로컬 경로 로드 지원)
+        // ----------------------------------------------------------------------------
+        function renderHomeMood(container) {
+            const localPaths = HARDCODED_SETTINGS.LOCAL_IMAGE_PATHS;
+            const remoteUrls = HARDCODED_SETTINGS.JEJU_REAL_PHOTO_URLS;
+            
+            // 로컬 경로 배열이 설정되어 있으면 먼저 시도하고, 파일이 없으면 onerror에서 remoteUrls[currentImageIndex]로 자동 전환
+            const primaryImgSrc = (state.useLocalImageAttempt && localPaths.length > 0)
+                ? localPaths[state.currentImageIndex % localPaths.length]
+                : remoteUrls[state.currentImageIndex % remoteUrls.length];
+
+            const fallbackRemoteSrc = remoteUrls[state.currentImageIndex % remoteUrls.length];
+
+            container.innerHTML = `
+                <div class="tab-content relative min-h-[calc(100dvh-115px)] flex flex-col justify-between overflow-hidden">
+                    <div class="relative flex-1 min-h-[540px] flex flex-col justify-end p-6 text-white ${!state.showHeroImage ? 'bg-gradient-to-br from-slate-900 via-stone-900 to-amber-950' : ''}">
+                        
+                        ${state.showHeroImage ? `
+                            <!-- 로컬 경로 우선 로드 -> 없으면 제주 실사 랜덤 URL 자동 표시 -->
+                            <img id="hero-bg-img"
+                                 src="${primaryImgSrc}" 
+                                 data-fallback="${fallbackRemoteSrc}"
+                                 onerror="handleHeroImageError(this)"
+                                 alt="겨울 제주 풍경" 
+                                 class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/45 to-slate-900/20"></div>
+                        ` : `
+                            <!-- 이미지 숨김(SHOW_HERO_IMAGE: false)일 때의 감성 타이포그래피 배경 -->
+                            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-amber-400 via-transparent to-transparent"></div>
+                        `}
+
+                        <!-- Top Floating Controls -->
+                        <div class="relative z-10 mb-auto pt-2 flex justify-between items-center gap-2">
+                            <span class="px-3 py-1 rounded-full glass-dark text-[11px] font-medium tracking-wider uppercase text-amber-200 border border-white/15">
+                                JEJU WINTER · 2027
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                ${state.showHeroImage ? `
+                                    <button onclick="cycleRandomJejuImage()" class="p-1.5 rounded-full glass-dark text-white/90 hover:text-white border border-white/15 active:scale-90 transition" title="다른 제주 사진 보기">
+                                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                ` : ''}
+                                <button onclick="toggleQuickHomeMode()" class="px-3 py-1 rounded-full glass-dark text-[11px] text-white/90 hover:text-white border border-white/15 flex items-center gap-1 active:scale-95 transition">
+                                    <i data-lucide="layout-dashboard" class="w-3 h-3"></i>
+                                    <span>대시보드</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Poetic Main Copy -->
+                        <div class="relative z-10 space-y-4 mb-6">
+                            <div class="w-10 h-0.5 bg-amber-400/80 rounded-full"></div>
+                            <h2 class="font-serif-kr text-2xl sm:text-3xl font-bold leading-snug tracking-tight text-white drop-shadow-sm">
+                                ${HARDCODED_SETTINGS.MOOD_TITLE}
+                            </h2>
+                            <p class="text-sm text-slate-200/90 leading-relaxed font-light">
+                                ${HARDCODED_SETTINGS.MOOD_SUBTITLE}
+                            </p>
+                        </div>
+
+                        <!-- Quick Glass Summary Cards -->
+                        <div class="relative z-10 grid grid-cols-2 gap-2.5 pt-2">
+                            <div onclick="switchTab('schedule')" class="glass-dark border border-white/15 p-3.5 rounded-2xl cursor-pointer active:scale-95 transition">
+                                <div class="flex items-center justify-between text-amber-300 mb-1">
+                                    <span class="text-[11px] font-semibold">첫째 날 하이라이트</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <div class="text-xs font-bold text-white">지브리전 & 흑돼지</div>
+                                <div class="text-[10px] text-slate-300 mt-0.5">01.09 (토) 14:20 제주 도착</div>
+                            </div>
+
+                            <div onclick="switchTab('weather')" class="glass-dark border border-white/15 p-3.5 rounded-2xl cursor-pointer active:scale-95 transition">
+                                <div class="flex items-center justify-between text-sky-300 mb-1">
+                                    <span class="text-[11px] font-semibold">겨울 기상 플랜</span>
+                                    <i data-lucide="snowflake" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <div class="text-xs font-bold text-white">눈·비 실내 자동전환</div>
+                                <div class="text-[10px] text-slate-300 mt-0.5">최근 3개년 1월 날씨 수록</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ----------------------------------------------------------------------------
+        // TAB 1-B: HOME (대시보드 모드)
+        // ----------------------------------------------------------------------------
+        function renderHomeDashboard(container) {
+            const totalSchedules = state.schedules.length;
+            const totalPlaces = state.places.length;
+            const checkedPack = state.packing.filter(p => p.checked).length;
+            const totalPack = state.packing.length;
+
+            container.innerHTML = `
+                <div class="tab-content p-4 space-y-5">
+                    <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-5 text-white shadow-lg relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <span class="text-[11px] font-semibold text-amber-400 tracking-wide">DASHBOARD MODE</span>
+                                <h2 class="text-xl font-bold mt-0.5">제주 여행 브리핑</h2>
+                            </div>
+                            <button onclick="toggleQuickHomeMode()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-medium flex items-center gap-1 transition">
+                                <i data-lucide="image" class="w-3.5 h-3.5 text-amber-300"></i>
+                                <span>감성 화보 모드</span>
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-300 mb-4">2027.01.09(토) ~ 01.12(화) · 벨룸 리조트(2박) & 오롯7(1박)</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div onclick="switchTab('schedule')" class="bg-white/10 rounded-2xl p-2.5 cursor-pointer">
+                                <div class="text-lg font-bold text-amber-300">${totalSchedules}개</div>
+                                <div class="text-[10px] text-slate-300">등록 일정</div>
+                            </div>
+                            <div onclick="switchTab('places')" class="bg-white/10 rounded-2xl p-2.5 cursor-pointer">
+                                <div class="text-lg font-bold text-emerald-300">${totalPlaces}곳</div>
+                                <div class="text-[10px] text-slate-300">추천 스팟</div>
+                            </div>
+                            <div onclick="switchTab('info')" class="bg-white/10 rounded-2xl p-2.5 cursor-pointer">
+                                <div class="text-lg font-bold text-sky-300">${checkedPack}/${totalPack}</div>
+                                <div class="text-[10px] text-slate-300">준비물 체크</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flight & Rental Quick Timeline -->
+                    <div class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="plane" class="w-4 h-4 text-sky-500"></i>
+                                <span>핵심 이동 타임라인</span>
+                            </h3>
+                            <button onclick="switchTab('info')" class="text-xs text-amber-600 font-semibold">상세보기</button>
+                        </div>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50">
+                                <div>
+                                    <span class="font-bold text-slate-800">가는편 KE1107</span>
+                                    <p class="text-slate-500 text-[11px]">01.09(토) 김포 13:05 → 제주 14:20</p>
+                                </div>
+                                <span class="px-2 py-1 rounded-lg bg-sky-100 text-sky-700 font-bold text-[10px]">렌트 15:00</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50">
+                                <div>
+                                    <span class="font-bold text-slate-800">오는편 KE1202</span>
+                                    <p class="text-slate-500 text-[11px]">01.12(화) 제주 12:50 → 김포 14:05</p>
+                                </div>
+                                <span class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[10px]">반납 11:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day-by-Day Summary Preview -->
+                    <div class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                                <span>일자별 핵심 테마</span>
+                            </h3>
+                            <button onclick="switchTab('schedule')" class="text-xs text-amber-600 font-semibold">일정 수정</button>
+                        </div>
+                        <div class="space-y-2">
+                            <div onclick="selectedDay=1; switchTab('schedule')" class="p-3 rounded-2xl border border-slate-100 hover:border-amber-200 flex items-center gap-3 cursor-pointer">
+                                <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 font-bold text-xs flex items-center justify-center shrink-0">DAY 1</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-bold text-slate-800 truncate">노형수퍼마켓 · 지브리전 · 흑돼지</div>
+                                    <div class="text-[11px] text-slate-400">1월 9일 (토) · 벨룸 리조트 1박</div>
+                                </div>
+                            </div>
+                            <div onclick="selectedDay=2; switchTab('schedule')" class="p-3 rounded-2xl border border-slate-100 hover:border-amber-200 flex items-center gap-3 cursor-pointer">
+                                <span class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 font-bold text-xs flex items-center justify-center shrink-0">DAY 2</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-bold text-slate-800 truncate">용머리해안 · 동백 · 서귀포 감성 술집</div>
+                                    <div class="text-[11px] text-slate-400">1월 10일 (일) · 벨룸 리조트 2박</div>
+                                </div>
+                            </div>
+                            <div onclick="selectedDay=3; switchTab('schedule')" class="p-3 rounded-2xl border border-slate-100 hover:border-amber-200 flex items-center gap-3 cursor-pointer">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 font-bold text-xs flex items-center justify-center shrink-0">DAY 3</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-bold text-slate-800 truncate">웨이팅 맛집 · 이쁜 카페 · 8시 숙소 힐링</div>
+                                    <div class="text-[11px] text-slate-400">1월 11일 (월) · 오롯7 1박</div>
+                                </div>
+                            </div>
+                            <div onclick="selectedDay=4; switchTab('schedule')" class="p-3 rounded-2xl border border-slate-100 hover:border-amber-200 flex items-center gap-3 cursor-pointer">
+                                <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs flex items-center justify-center shrink-0">DAY 4</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-xs font-bold text-slate-800 truncate">9시 기상 · 조식 · 10:20 출발 렌트반납</div>
+                                    <div class="text-[11px] text-slate-400">1월 12일 (화) · 12:50 귀경</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ----------------------------------------------------------------------------
+        // TAB 2: SCHEDULE (날씨 조건에 따른 실내/실외 일정 자동 전환 + 카드 수정)
+        // ----------------------------------------------------------------------------
+        function renderScheduleTab(container) {
+            const days = [
+                { day: 1, label: '1/9 (토)', sub: '도착·지브리' },
+                { day: 2, label: '1/10 (일)', sub: '서귀포·술집' },
+                { day: 3, label: '1/11 (월)', sub: '카페·8시휴식' },
+                { day: 4, label: '1/12 (화)', sub: '조식·반납' }
+            ];
+
+            const items = state.schedules
+                .filter(s => s.day === selectedDay)
+                .sort((a, b) => a.time.localeCompare(b.time));
+
+            const isBadWeather = weatherScenario === 'snow' || weatherScenario === 'rain';
+
+            container.innerHTML = `
+                <div class="tab-content p-4 space-y-4">
+                    <!-- Weather Scenario Simulator Banner -->
+                    <div class="rounded-2xl p-3.5 ${weatherScenario === 'snow' ? 'bg-sky-900 text-white' : weatherScenario === 'rain' ? 'bg-indigo-900 text-white' : 'bg-amber-50/80 border border-amber-200/70 text-slate-800'} transition-colors">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="${weatherScenario === 'snow' ? 'snowflake' : weatherScenario === 'rain' ? 'cloud-rain' : 'sun'}" class="w-4 h-4 ${isBadWeather ? 'text-sky-300' : 'text-amber-500'}"></i>
+                                <span class="text-xs font-bold">기상 상황에 따른 일정 시뮬레이션</span>
+                            </div>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full ${isBadWeather ? 'bg-white/15 text-sky-200' : 'bg-amber-200/60 text-amber-800'} font-semibold">
+                                ${weatherScenario === 'snow' ? '대설/눈길 모드' : weatherScenario === 'rain' ? '겨울비/강풍 모드' : '맑음 기본 모드'}
+                            </span>
+                        </div>
+                        <p class="text-[11px] ${isBadWeather ? 'text-sky-100' : 'text-slate-600'} mb-2.5 leading-relaxed">
+                            ${weatherScenario === 'snow' 
+                                ? '❄️ 눈이 내리면 야외 코스(용머리해안 등)가 실내 미술관·온실로 자동 전환되고, 마지막 날 출발 시간이 15분 앞당겨집니다.' 
+                                : weatherScenario === 'rain' 
+                                ? '☔ 비바람이 불면 해안 산책 대신 실내 전시 및 통창 오션뷰 카페 코스로 자동 재편성됩니다.' 
+                                : '☀️ 맑은 날 기준 추천 일정입니다. 눈이나 비 버튼을 눌러 대체 코스를 미리 확인해보세요.'}
+                        </p>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button onclick="setWeatherScenario('normal')" class="py-1.5 rounded-xl text-xs font-bold transition ${weatherScenario === 'normal' ? 'bg-amber-500 text-white shadow-sm' : 'bg-white/80 text-slate-600'}">☀️ 맑음</button>
+                            <button onclick="setWeatherScenario('snow')" class="py-1.5 rounded-xl text-xs font-bold transition ${weatherScenario === 'snow' ? 'bg-sky-500 text-white shadow-sm' : isBadWeather ? 'bg-white/10 text-white' : 'bg-white text-slate-600'}">❄️ 눈 올 때</button>
+                            <button onclick="setWeatherScenario('rain')" class="py-1.5 rounded-xl text-xs font-bold transition ${weatherScenario === 'rain' ? 'bg-indigo-500 text-white shadow-sm' : isBadWeather ? 'bg-white/10 text-white' : 'bg-white text-slate-600'}">☔ 비 올 때</button>
+                        </div>
+                    </div>
+
+                    <!-- Day Selector Pills -->
+                    <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+                        ${days.map(d => `
+                            <button onclick="selectedDay=${d.day}; switchTab('schedule')" class="py-2 px-1 rounded-xl text-center transition ${selectedDay === d.day ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-500 hover:text-slate-700'}">
+                                <div class="text-xs">${d.label}</div>
+                                <div class="text-[10px] opacity-75 mt-0.5">${d.sub}</div>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Header + Add Button -->
+                    <div class="flex items-center justify-between pt-1">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-800">Day ${selectedDay} 타임라인</h2>
+                            <p class="text-[11px] text-slate-400">카드를 터치하면 시간·내용을 직접 수정할 수 있습니다.</p>
+                        </div>
+                        <button onclick="openScheduleModal(null)" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-sm active:scale-95 transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>일정 추가</span>
+                        </button>
+                    </div>
+
+                    <!-- Timeline Cards -->
+                    <div class="relative pl-4 border-l-2 border-slate-200 space-y-3.5 ml-2">
+                        ${items.map(item => {
+                            const hasAlt = isBadWeather && item.altTitle && item.altTitle.trim() !== '';
+                            const displayTitle = hasAlt ? item.altTitle : item.title;
+                            const displayDesc = hasAlt ? item.altDescription : item.description;
+
+                            const badgeMap = {
+                                'outdoor': { text: '야외', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+                                'indoor': { text: '실내안심', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+                                'food': { text: '미식·카페', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+                                'move': { text: '이동·숙소', cls: 'bg-slate-100 text-slate-600 border-slate-200' }
+                            };
+                            const badge = badgeMap[item.type] || badgeMap['move'];
+
+                            return `
+                                <div onclick="openScheduleModal(${item.id})" class="relative bg-white rounded-2xl p-4 border ${hasAlt ? 'border-sky-300 bg-sky-50/30 ring-2 ring-sky-100' : 'border-slate-100'} shadow-sm hover:border-amber-300 transition cursor-pointer active:scale-[0.99]">
+                                    <span class="absolute -left-[23px] top-5 w-3 h-3 rounded-full border-2 border-white ${hasAlt ? 'bg-sky-500' : 'bg-amber-500'} shadow-sm"></span>
+                                    
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-extrabold text-amber-600 font-mono">${item.time}</span>
+                                            <span class="text-[10px] px-2 py-0.5 rounded-md border font-semibold ${hasAlt ? 'bg-sky-500 text-white border-sky-500' : badge.cls}">
+                                                ${hasAlt ? '❄️ 기상대체 전환됨' : badge.text}
+                                            </span>
+                                        </div>
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5 text-slate-300"></i>
+                                    </div>
+                                    
+                                    <h4 class="text-sm font-bold text-slate-800 leading-snug">${displayTitle}</h4>
+                                    ${displayDesc ? `<p class="text-xs text-slate-500 mt-1 leading-relaxed">${displayDesc}</p>` : ''}
+                                    ${hasAlt ? `<div class="mt-2 pt-2 border-t border-sky-100 text-[10px] text-slate-400 line-through">기존 맑음 일정: ${item.title}</div>` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function setWeatherScenario(mode) {
+            weatherScenario = mode;
+            switchTab('schedule');
+        }
+
+        // ----------------------------------------------------------------------------
+        // TAB 3: WEATHER (1월 9일~12일 안내 및 최근 3개년 날씨 기록)
+        // ----------------------------------------------------------------------------
+        function renderWeatherTab(container) {
+            container.innerHTML = `
+                <div class="tab-content p-4 space-y-5">
+                    <div class="bg-gradient-to-br from-sky-600 via-blue-600 to-indigo-700 rounded-3xl p-5 text-white shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold">2027년 1월 9일 ~ 1월 12일</span>
+                            <i data-lucide="radar" class="w-5 h-5 text-sky-200"></i>
+                        </div>
+                        <h2 class="text-lg font-bold mb-1">여행 기간 날씨 예보 및 평년 데이터</h2>
+                        <p class="text-xs text-sky-100 leading-relaxed mb-4">
+                            기상청 중기예보는 출발 10일 전부터 제공됩니다. 예보 발표 전까지는 아래 <strong class="text-white underline">최근 3개년 동일 기간(1/9~1/12) 실측 데이터</strong>를 참고하여 옷차림과 실내/실외 일정을 대비하세요.
+                        </p>
+                        
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/10">
+                                <div class="text-[11px] font-bold">1/9 (토)</div>
+                                <i data-lucide="cloud-sun" class="w-5 h-5 mx-auto my-1.5 text-amber-300"></i>
+                                <div class="text-[10px] text-sky-100">평년 2°~8°</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/10">
+                                <div class="text-[11px] font-bold">1/10 (일)</div>
+                                <i data-lucide="sun" class="w-5 h-5 mx-auto my-1.5 text-amber-300"></i>
+                                <div class="text-[10px] text-sky-100">평년 2°~9°</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/10">
+                                <div class="text-[11px] font-bold">1/11 (월)</div>
+                                <i data-lucide="cloud" class="w-5 h-5 mx-auto my-1.5 text-slate-200"></i>
+                                <div class="text-[10px] text-sky-100">평년 3°~9°</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-2.5 border border-white/10">
+                                <div class="text-[11px] font-bold">1/12 (화)</div>
+                                <i data-lucide="snowflake" class="w-5 h-5 mx-auto my-1.5 text-sky-200"></i>
+                                <div class="text-[10px] text-sky-100">평년 2°~8°</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-4 space-y-2">
+                        <h3 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+                            <span>1월 둘째 주 제주 날씨 핵심 체크포인트</span>
+                        </h3>
+                        <ul class="text-xs text-amber-800/90 space-y-1 list-disc pl-4 leading-relaxed">
+                            <li><strong>용머리해안(1/10):</strong> 기온이 영상이어도 파도가 높으면 출입이 통제됩니다.</li>
+                            <li><strong>중산간 결빙(벨룸 리조트 ↔ 공항):</strong> 눈 예보 시 한라산 횡단도로(1100도로, 516도로) 대신 평화로·해안도로를 이용하세요.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Past 3 Years Historical Weather Data -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base font-bold text-slate-800">이전 3개년 동기간 날씨 기록</h3>
+                            <span class="text-[11px] text-slate-400">1월 9일 ~ 1월 12일</span>
+                        </div>
+
+                        ${WEATHER_HISTORY_3Y.map(block => `
+                            <div class="bg-white rounded-3xl border border-slate-100 p-4 shadow-sm space-y-3">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                                    <span class="text-sm font-extrabold text-slate-800">${block.year}년 1월</span>
+                                    <span class="text-[11px] font-medium text-slate-400">제주시/서귀포 평균</span>
+                                </div>
+                                <div class="divide-y divide-slate-50">
+                                    ${block.days.map(d => {
+                                        const isSnow = d.cond.includes('눈');
+                                        return `
+                                            <div class="py-2.5 flex items-center justify-between gap-2">
+                                                <div class="flex items-center gap-2.5 min-w-[115px]">
+                                                    <span class="text-xs font-bold text-slate-600 font-mono">${d.dateStr}</span>
+                                                    <span class="inline-flex items-center gap-1 text-xs font-semibold ${isSnow ? 'text-sky-600' : 'text-slate-700'}">
+                                                        <i data-lucide="${d.icon}" class="w-4 h-4 ${isSnow ? 'text-sky-500' : d.icon === 'sun' ? 'text-amber-500' : 'text-slate-400'}"></i>
+                                                        ${d.cond}
+                                                    </span>
+                                                </div>
+                                                <div class="flex-1 text-[11px] text-slate-500 truncate">${d.note}</div>
+                                                <div class="text-xs font-mono font-bold shrink-0">
+                                                    <span class="text-sky-600">${d.min}°</span>
+                                                    <span class="text-slate-300">/</span>
+                                                    <span class="text-rose-500">${d.max}°</span>
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ----------------------------------------------------------------------------
+        // TAB 4: PLACES (맛집, 카페, 술집, 관광지 리스트)
+        // ----------------------------------------------------------------------------
+        function renderPlacesTab(container) {
+            const categories = [
+                { id: 'all', label: '전체' },
+                { id: 'food', label: '🍖 맛집' },
+                { id: 'cafe', label: '☕ 카페' },
+                { id: 'pub', label: '🍻 술집' },
+                { id: 'spot', label: '🗺️ 관광지' }
+            ];
+
+            const filteredPlaces = placeFilter === 'all'
+                ? state.places
+                : state.places.filter(p => p.category === placeFilter);
+
+            const catBadge = {
+                'food': { name: '맛집', cls: 'bg-amber-100 text-amber-800' },
+                'cafe': { name: '카페', cls: 'bg-emerald-100 text-emerald-800' },
+                'pub': { name: '술집', cls: 'bg-purple-100 text-purple-800' },
+                'spot': { name: '관광지', cls: 'bg-sky-100 text-sky-800' }
+            };
+
+            container.innerHTML = `
+                <div class="tab-content p-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-800">제주 큐레이션 리스트</h2>
+                            <p class="text-xs text-slate-400">흑돼지·서귀포 술집·월요일 감성카페 추천</p>
+                        </div>
+                        <button onclick="openPlaceModal()" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold shadow-sm active:scale-95 transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>장소 추가</span>
+                        </button>
+                    </div>
+
+                    <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                        ${categories.map(c => `
+                            <button onclick="placeFilter='${c.id}'; switchTab('places')" class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${placeFilter === c.id ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                ${c.label}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="space-y-3">
+                        ${filteredPlaces.map(p => {
+                            const badge = catBadge[p.category] || catBadge['spot'];
+                            return `
+                                <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-2">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div>
+                                            <div class="flex items-center gap-1.5 mb-1">
+                                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${badge.cls}">${badge.name}</span>
+                                                <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-0.5">
+                                                    <i data-lucide="map-pin" class="w-3 h-3"></i>${p.area}
+                                                </span>
+                                            </div>
+                                            <h3 class="text-sm font-bold text-slate-800">${p.name}</h3>
+                                        </div>
+                                        <button onclick="deletePlace(${p.id})" class="p-1.5 text-slate-300 hover:text-rose-500 transition" title="삭제">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                    <div class="text-xs font-semibold text-amber-600"># ${p.tag}</div>
+                                    <p class="text-xs text-slate-500 leading-relaxed bg-slate-50 p-2.5 rounded-xl">${p.note}</p>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ----------------------------------------------------------------------------
+        // TAB 5: INFO (항공, 무지개 렌트카, 숙소, 겨울 준비물 체크리스트)
+        // ----------------------------------------------------------------------------
+        function renderInfoTab(container) {
+            container.innerHTML = `
+                <div class="tab-content p-4 space-y-5">
+                    <!-- 1. Flight -->
+                    <div class="space-y-2.5">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                            <i data-lucide="plane" class="w-4 h-4 text-sky-600"></i>
+                            <span>항공권 (대한항공)</span>
+                        </h3>
+                        
+                        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
+                            <div class="flex justify-between items-center text-xs text-slate-400 mb-2">
+                                <span class="font-bold text-sky-600">가는편 · KE1107</span>
+                                <span>2027년 01월 09일 (토)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-xl font-black text-slate-800">GMP</div>
+                                    <div class="text-xs text-slate-500">서울/김포 · <strong class="text-slate-800">13:05</strong></div>
+                                </div>
+                                <div class="flex flex-col items-center px-3">
+                                    <span class="text-[10px] text-slate-400 mb-1">1시간 15분</span>
+                                    <div class="w-16 h-[1px] bg-slate-300 relative flex items-center justify-center">
+                                        <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-500 bg-white px-0.5"></i>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-black text-slate-800">CJU</div>
+                                    <div class="text-xs text-slate-500">제주 · <strong class="text-slate-800">14:20</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
+                            <div class="flex justify-between items-center text-xs text-slate-400 mb-2">
+                                <span class="font-bold text-indigo-600">오는편 · KE1202</span>
+                                <span>2027년 01월 12일 (화)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-xl font-black text-slate-800">CJU</div>
+                                    <div class="text-xs text-slate-500">제주 · <strong class="text-slate-800">12:50</strong></div>
+                                </div>
+                                <div class="flex flex-col items-center px-3">
+                                    <span class="text-[10px] text-slate-400 mb-1">1시간 15분</span>
+                                    <div class="w-16 h-[1px] bg-slate-300 relative flex items-center justify-center">
+                                        <i data-lucide="plane" class="w-3.5 h-3.5 text-indigo-500 bg-white px-0.5"></i>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-xl font-black text-slate-800">GMP</div>
+                                    <div class="text-xs text-slate-500">서울/김포 · <strong class="text-slate-800">14:05</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Rental Car -->
+                    <div class="space-y-2.5">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                            <i data-lucide="car" class="w-4 h-4 text-amber-500"></i>
+                            <span>렌트카 예약 정보</span>
+                        </h3>
+                        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm space-y-3">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">15:00 ~ 11:00</span>
+                                    <h4 class="text-base font-bold text-slate-800 mt-1">무지개 렌트카</h4>
+                                    <p class="text-xs text-slate-500">결제금액: <strong>180,970원</strong></p>
+                                </div>
+                                <button onclick="copyText('261130-000447')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-mono font-bold flex items-center gap-1.5 active:scale-95 transition">
+                                    <span>261130-000447</span>
+                                    <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                                </button>
+                            </div>
+
+                            <div class="p-3 rounded-2xl bg-slate-50 text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                                <div class="font-bold text-slate-800 flex items-center gap-1">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-500"></i>
+                                    <span>셔틀 탑승 위치</span>
+                                </div>
+                                <p>제주공항 <strong>1층 5번 게이트</strong> 렌트카 하우스 <strong>8구역 1번</strong> (10~15분 간격 운행, 5~10분 소요)</p>
+                            </div>
+
+                            <div class="text-[11px] text-slate-500 space-y-1 border-t border-slate-100 pt-2.5">
+                                <div class="font-bold text-emerald-700">✓ 완전자차 보장 (자기부담금·휴차료 면제, 단독사고 포함)</div>
+                                <div>• 종합보험: 대인 무한 / 대물 2,000만원 / 자손 1,500만원 (사고 시 건당 면책금 50만원)</div>
+                                <div>• 타이어, 휠, 배터리 방전에 한해 1회 무상 보장</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Accommodations -->
+                    <div class="space-y-2.5">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                            <i data-lucide="bed-double" class="w-4 h-4 text-emerald-600"></i>
+                            <span>숙소 정보 (총 3박)</span>
+                        </h3>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm">
+                                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">1/9 ~ 1/11 (2박)</span>
+                                <h4 class="text-sm font-bold text-slate-800 mt-1.5">벨룸 리조트</h4>
+                                <p class="text-[11px] text-slate-500 mt-1">서귀포 거점 숙소 · 토/일 연박</p>
+                            </div>
+                            <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm">
+                                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-[10px] font-bold">1/11 ~ 1/12 (1박)</span>
+                                <h4 class="text-sm font-bold text-slate-800 mt-1.5">오롯7</h4>
+                                <p class="text-[11px] text-slate-500 mt-1">월요일 8시 휴식 & 조식 후 반납</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Winter Packing Checklist -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i>
+                                <span>겨울 제주 준비물 체크리스트</span>
+                            </h3>
+                            <span class="text-[11px] text-slate-400">터치하여 체크</span>
+                        </div>
+                        <div class="bg-white rounded-3xl border border-slate-200/80 p-3 shadow-sm divide-y divide-slate-100">
+                            ${state.packing.map(pk => `
+                                <label onclick="togglePackItem(${pk.id})" class="flex items-center gap-3 p-2.5 cursor-pointer hover:bg-slate-50 rounded-xl transition">
+                                    <div class="w-5 h-5 rounded-lg border flex items-center justify-center transition ${pk.checked ? 'bg-amber-500 border-amber-500 text-white' : 'border-slate-300 bg-white'}">
+                                        ${pk.checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="text-xs font-medium ${pk.checked ? 'line-through text-slate-400' : 'text-slate-700'}">${pk.item}</div>
+                                        <div class="text-[10px] text-slate-400">${pk.category}</div>
+                                    </div>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * 인터랙션 & 모달 제어 함수
+         * ============================================================================
+         */
+        function toggleQuickHomeMode() {
+            state.homeMode = state.homeMode === 'mood' ? 'dashboard' : 'mood';
+            updateConfigModalUI();
+            switchTab('home');
+            showToast(state.homeMode === 'mood' ? '감성 화보 메인으로 전환됨' : '대시보드 메인으로 전환됨');
+        }
+
+        function changeHomeMode(mode) {
+            state.homeMode = mode;
+            updateConfigModalUI();
+            if (currentTab === 'home') {
+                switchTab('home');
+            }
+            showToast(`메인 화면 모드 변경: ${mode === 'mood' ? '감성 화보' : '대시보드'}`);
+        }
+
+        function toggleHeroImageVisibility() {
+            state.showHeroImage = !state.showHeroImage;
+            updateConfigModalUI();
+            if (currentTab === 'home' && state.homeMode === 'mood') {
+                switchTab('home');
+            }
+            showToast(state.showHeroImage ? '메인 배경 이미지를 표시합니다.' : '메인 배경 이미지를 숨겼습니다.');
+        }
+
+        function cycleRandomJejuImage() {
+            const total = HARDCODED_SETTINGS.JEJU_REAL_PHOTO_URLS.length;
+            state.currentImageIndex = (state.currentImageIndex + 1) % total;
+            if (currentTab === 'home' && state.homeMode === 'mood') {
+                switchTab('home');
+            }
+            showToast('새로운 제주 풍경 사진으로 변경되었습니다.');
+        }
+
+        // Schedule Modal
+        function openScheduleModal(id) {
+            const modal = document.getElementById('schedule-modal');
+            const deleteBtn = document.getElementById('btn-delete-schedule');
+            
+            if (id) {
+                const target = state.schedules.find(s => s.id === id);
+                if (!target) return;
+                document.getElementById('modal-title').innerText = '일정 수정';
+                document.getElementById('edit-id').value = target.id;
+                document.getElementById('edit-day').value = target.day;
+                document.getElementById('edit-time').value = target.time;
+                document.getElementById('edit-title').value = target.title;
+                document.getElementById('edit-desc').value = target.description || '';
+                document.getElementById('edit-type').value = target.type || 'move';
+                document.getElementById('edit-alt-title').value = target.altTitle || '';
+                document.getElementById('edit-alt-desc').value = target.altDescription || '';
+                deleteBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('modal-title').innerText = `Day ${selectedDay} 새 일정 추가`;
+                document.getElementById('edit-id').value = '';
+                document.getElementById('edit-day').value = selectedDay;
+                document.getElementById('edit-time').value = '15:00';
+                document.getElementById('edit-title').value = '';
+                document.getElementById('edit-desc').value = '';
+                document.getElementById('edit-type').value = 'food';
+                document.getElementById('edit-alt-title').value = '';
+                document.getElementById('edit-alt-desc').value = '';
+                deleteBtn.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeScheduleModal() {
+            const modal = document.getElementById('schedule-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveScheduleItem(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('edit-id').value;
+            const day = parseInt(document.getElementById('edit-day').value, 10);
+            const time = document.getElementById('edit-time').value.trim();
+            const title = document.getElementById('edit-title').value.trim();
+            const description = document.getElementById('edit-desc').value.trim();
+            const type = document.getElementById('edit-type').value;
+            const altTitle = document.getElementById('edit-alt-title').value.trim();
+            const altDescription = document.getElementById('edit-alt-desc').value.trim();
+
+            if (idVal) {
+                const idx = state.schedules.findIndex(s => s.id === parseInt(idVal, 10));
+                if (idx !== -1) {
+                    state.schedules[idx] = { ...state.schedules[idx], time, title, description, type, altTitle, altDescription };
+                }
+                showToast('일정이 수정되었습니다.');
+            } else {
+                state.schedules.push({
+                    id: Date.now(),
+                    day,
+                    time,
+                    title,
+                    description,
+                    type,
+                    altTitle,
+                    altDescription
+                });
+                showToast('새 일정이 추가되었습니다.');
+            }
+
+            saveState();
+            closeScheduleModal();
+            switchTab('schedule');
+        }
+
+        function deleteScheduleItem() {
+            const idVal = parseInt(document.getElementById('edit-id').value, 10);
+            state.schedules = state.schedules.filter(s => s.id !== idVal);
+            saveState();
+            closeScheduleModal();
+            switchTab('schedule');
+            showToast('일정이 삭제되었습니다.');
+        }
+
+        // Places Modal
+        function openPlaceModal() {
+            const modal = document.getElementById('place-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePlaceModal() {
+            const modal = document.getElementById('place-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function savePlaceItem(e) {
+            e.preventDefault();
+            const category = document.getElementById('place-cat').value;
+            const area = document.getElementById('place-area').value.trim();
+            const name = document.getElementById('place-name').value.trim();
+            const tag = document.getElementById('place-tag').value.trim();
+            const note = document.getElementById('place-note').value.trim();
+
+            state.places.unshift({
+                id: Date.now(),
+                category,
+                name,
+                area,
+                tag,
+                note
+            });
+
+            saveState();
+            closePlaceModal();
+            e.target.reset();
+            switchTab('places');
+            showToast('새 장소가 추가되었습니다.');
+        }
+
+        function deletePlace(id) {
+            state.places = state.places.filter(p => p.id !== id);
+            saveState();
+            switchTab('places');
+            showToast('장소가 삭제되었습니다.');
+        }
+
+        // Packing List Toggle
+        function togglePackItem(id) {
+            const item = state.packing.find(p => p.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                saveState();
+                switchTab('info');
+            }
+        }
+
+        // Config Modal
+        function openConfigModal() {
+            updateConfigModalUI();
+            const modal = document.getElementById('config-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfigModal() {
+            const modal = document.getElementById('config-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateConfigModalUI() {
+            const btnMood = document.getElementById('btn-mode-mood');
+            const btnDash = document.getElementById('btn-mode-dashboard');
+            const btnImg = document.getElementById('btn-toggle-img');
+            if (!btnMood || !btnDash || !btnImg) return;
+
+            if (state.homeMode === 'mood') {
+                btnMood.className = 'p-3 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 text-left transition';
+                btnDash.className = 'p-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-left transition';
+            } else {
+                btnDash.className = 'p-3 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 text-left transition';
+                btnMood.className = 'p-3 rounded-xl border border-slate-200 bg-white text-slate-600 text-left transition';
+            }
+
+            if (state.showHeroImage) {
+                btnImg.innerText = '이미지 표시 ON';
+                btnImg.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 transition';
+            } else {
+                btnImg.innerText = '이미지 숨김 OFF';
+                btnImg.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-600 transition';
+            }
+        }
+
+        // Copy & Toast Utilities
+        function copyText(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(`예약번호 [${text}] 복사 완료!`);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
