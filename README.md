@@ -122,9 +122,9 @@ const HARDCODED_SETTINGS = {
     HOME_VIEW_MODE: 'mood', 
     SHOW_HERO_IMAGE: true,
     LOCAL_IMAGE_PATHS: [
-        './images/jeju_2701_1.jpg',
-        './images/jeju_2701_2.jpg',
-        './images/jeju_2701_3.jpg'
+        './images/1.jpg',
+        './images/2.jpg',
+        './images/3.jpg'
     ]
 };
 ```
@@ -133,27 +133,27 @@ const HARDCODED_SETTINGS = {
 
 
 ## 사용 기술
-HTML5
-CSS
-Vanilla JavaScript
-Tailwind CSS CDN
-Lucide Icons
-Pretendard
-Noto Serif KR
-LocalStorage
+- HTML5
+- CSS
+- Vanilla JavaScript
+- Tailwind CSS CDN
+- Lucide Icons
+- Pretendard
+- Noto Serif KR
+- LocalStorage
 
 
 
 ## 외부 리소스
 다음 리소스는 CDN을 사용하므로 인터넷 연결이 필요합니다.
-Tailwind CSS
-Lucide Icons
-Google Fonts
-Pretendard
-원격 제주 배경 이미지
+- Tailwind CSS
+- Lucide Icons
+- Google Fonts
+- Pretendard
+- 원격 제주 배경 이미지
 
 
 
 ## 참고 사항
-모바일 사용에 최적화된 최대 폭 480px 인터페이스입니다.
-iOS 및 Android 안전 영역을 지원합니다.
+- 모바일 사용에 최적화된 최대 폭 480px 인터페이스입니다.
+- iOS 및 Android 안전 영역을 지원합니다.
