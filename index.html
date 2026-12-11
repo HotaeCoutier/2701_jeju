@@ -471,7 +471,7 @@
             }
 
             // 접속할 때마다 매번 다른 제주 실사 이미지가 보이도록 랜덤 인덱스 선택
-            const totalUrls = HARDCODED_SETTINGS.JEJU_REAL_PHOTO_URLS.length;
+            const totalUrls = HARDCODED_SETTINGS.LOCAL_IMAGE_PATHS.length;
             state.currentImageIndex = Math.floor(Math.random() * totalUrls);
 
             updateConfigModalUI();
@@ -1199,12 +1199,12 @@
         }
 
         function cycleRandomJejuImage() {
-            const total = HARDCODED_SETTINGS.JEJU_REAL_PHOTO_URLS.length;
+            const total = HARDCODED_SETTINGS.LOCAL_IMAGE_PATHS.length;
             state.currentImageIndex = (state.currentImageIndex + 1) % total;
             if (currentTab === 'home' && state.homeMode === 'mood') {
                 switchTab('home');
             }
-            showToast('새로운 제주 풍경 사진으로 변경되었습니다.');
+            showToast('새로운 사진으로 변경되었습니다.');
         }
 
         // Schedule Modal
